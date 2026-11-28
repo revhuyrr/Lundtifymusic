@@ -200,7 +200,7 @@ class _MusicHomePageState extends ConsumerState<MusicHomePage> {
             onChanged: _search,
           ),
         ),
-        Expanded(child: _tab == 1 ? _libraryView(current) : _discoverView()),
+        Expanded(child: _tab == 1 ? _libraryView(current.valueOrNull) : _discoverView()),
         if (current.valueOrNull != null) _MiniPlayer(item: current.valueOrNull!),
       ]),
       bottomNavigationBar: NavigationBar(
@@ -243,7 +243,7 @@ class _MusicHomePageState extends ConsumerState<MusicHomePage> {
       );
   }
 
-  Widget _libraryView(AsyncValue<MediaItem?> current) => ListView(
+  Widget _libraryView(MediaItem? current) => ListView(
         padding: const EdgeInsets.all(20),
         children: [
           Text('Your library', style: Theme.of(context).textTheme.headlineMedium),
@@ -274,13 +274,13 @@ class _MusicHomePageState extends ConsumerState<MusicHomePage> {
             )
           else
             ..._recentlyPlayed.map(_libraryTrackTile),
-          if (current.valueOrNull != null)
+          if (current != null)
             const SizedBox(height: 12),
-          if (current.valueOrNull != null)
+          if (current != null)
             ListTile(
               leading: const Icon(Icons.graphic_eq),
               title: const Text('Now playing'),
-              subtitle: Text(current.valueOrNull!.title),
+              subtitle: Text(current.title),
               onTap: () => ref.read(audioHandlerProvider).play(),
             ),
         ],
