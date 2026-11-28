@@ -1,24 +1,21 @@
 # Lundtify
 
-Lundtify is an original Flutter music discovery and preview-player starter. It searches Apple's public iTunes Search API for music metadata and provider-issued preview URLs, and plays those previews through `just_audio` and `audio_service` with an Android MediaSession/notification integration. It does not extract protected streams or provide unauthorized downloads.
+Lundtify is an original Flutter music discovery and preview-player app. Current catalog search uses Apple's public iTunes Search API and plays only preview URLs provided by that service. It does not extract protected streams or bypass DRM.
 
-## Current implementation
+## Implemented foundation
 
 - Flutter + Dart, Riverpod dependency injection, Dio network client.
 - Debounced song search with loading, empty, retry, and connection-error states.
 - Artwork loading/cache, Material 3 dark theme, discover/library navigation, and playback mini-player.
-- Audio session handling, notification/lock-screen media controls, seek support in the service, and foreground playback configuration.
+- `just_audio` + `audio_service` Android MediaSession/notification playback integration and audio focus handling.
+- Lyrics provider contract, LRCLIB lookup adapter with timeout inherited from the configured Dio client, typed network errors, and an LRC timestamp parser.
+- GPL-3.0-only project license identifier; see `LICENSE`.
 
-## Not yet implemented
+## Build and validate
 
-This repository was empty at the start of this work. This commit is a runnable foundation, not the complete feature set in the request: local-device indexing, durable playlists/library, synced lyrics, provider adapters beyond iTunes search, queue persistence, downloads, settings persistence, and full player controls remain out of scope for this initial increment. Preview availability is determined by the API and may vary by territory.
-
-## Build
-
-Install Flutter (3.22+ recommended) and Android SDK, then from the repository root:
+Install Flutter (3.22+ recommended) and Android SDK. From the repository root:
 
 ```sh
-flutter create --platforms=android --project-name lundtify_music .
 flutter pub get
 flutter analyze
 flutter test
@@ -26,6 +23,8 @@ flutter build apk --release
 flutter build appbundle --release
 ```
 
-The `flutter create` step supplies the standard Android Gradle wrapper, Gradle files, and launcher resources that are not included in this initial source foundation. Review the generated `android/app/src/main/AndroidManifest.xml` against the playback service configuration in this repository before building. Release signing credentials should be supplied through a local, untracked Gradle signing configuration; never commit signing keys.
+This GitHub source-editing environment cannot execute Flutter, Android Gradle builds, or attach compiled APK/AAB artifacts. Validate against your installed Flutter/Android toolchain. Configure a local, untracked signing key for a store-signed release; never commit signing credentials.
 
-No APK/AAB is attached: this environment can commit source to GitHub but cannot run Flutter or produce Android build artifacts. Validate dependencies and builds locally before release.
+## Scope
+
+This is incremental development, not a claim of full SimpMusic feature parity. Local music indexing, durable playlists/library, complete queue controls, synced-lyrics UI, provider integrations beyond iTunes/LRCLIB, authorized downloads, and comprehensive settings are not implemented yet. Provider availability and preview coverage vary by territory and service.

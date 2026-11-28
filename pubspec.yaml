@@ -1,7 +1,8 @@
 name: lundtify_music
- description: Lundtify — an original music discovery and preview player.
+description: Lundtify — an original music discovery and preview player.
 publish_to: 'none'
 version: 0.1.0+1
+license: GPL-3.0-only
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
