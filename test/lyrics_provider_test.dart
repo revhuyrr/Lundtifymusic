@@ -1,6 +1,8 @@
+import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package: Lundtify/main.dart';
-import 'package:l undtify_music/lyrics/lyrics_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:lundtify_music/data/local_library.dart';
+import 'package:lundtify_music/lyrics/lyrics_provider.dart';
 
 void main() {
   test('LRC parser orders lines and expands repeated timestamps', () {
@@ -16,5 +18,29 @@ void main() {
     expect(parsed, hasLength(1));
     expect(parsed.single.text, 'Valid');
     expect(parsed.single.position.inMilliseconds, 62450);
+  });
+
+  test('local favorites and history survive a store reload', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final store = LocalLibraryStore(preferences);
+    const item = MediaItem(
+      id: 'https://example.test/preview.m4a',
+      title: 'Track',
+      artist: 'Artist',
+      album: 'Album',
+      duration: Duration(seconds: 30),
+    );
+
+    await store.saveFavorites([item]);
+    await store.recordPlayed(item);
+    await store.recordPlayed(item);
+
+    final restored = LocalLibraryStore(await SharedPreferences.getInstance());
+    expect(restored.loadFavorites().single.title, 'Track');
+    expect(restored.loadHistory(), hasLength(1));
+    expect(restored.loadHistory().single.id, item.id);
+    await restored.clearHistory();
+    expect(restored.loadHistory(), isEmpty);
   });
 }

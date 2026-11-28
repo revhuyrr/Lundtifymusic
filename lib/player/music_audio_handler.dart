@@ -8,6 +8,9 @@ class MusicAudioHandler extends BaseAudioHandler with SeekHandler {
   final AudioPlayer _player = AudioPlayer();
   MediaItem? _current;
 
+  Stream<Duration> get positionStream => _player.positionStream;
+  Stream<Duration?> get durationStream => _player.durationStream;
+
   MusicAudioHandler() {
     _player.playbackEventStream.listen(_broadcastState);
     _player.currentIndexStream.listen((_) => _publishCurrent());
